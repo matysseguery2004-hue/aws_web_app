@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Console AWS</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        h2 { color: #333; }
+        form { margin-bottom: 20px; }
+        input, button { padding: 5px; margin: 5px; }
+        .message { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Mini Console AWS</h1>
+    
+    {% if message %}
+    <p class="message">{{ message }}</p>
+    {% endif %}
+    
+    <h2>EC2 Instances</h2>
+    <ul>
+        {% for inst in ec2_instances %}
+        <li>{{ inst }}</li>
+        {% endfor %}
+    </ul>
+    <form method="post">
+        <button name="action" value="launch_instance">Lancer une instance EC2</button>
+    </form>
+    
+    <h2>S3 Buckets</h2>
+    <ul>
+        {% for bucket in s3_buckets %}
+        <li>{{ bucket }}</li>
+        {% endfor %}
+    </ul>
+    
+    <h3>Créer un bucket</h3>
+    <form method="post">
+        <input type="text" name="bucket_name" placeholder="Nom du bucket" required>
+        <button name="action" value="create_bucket">Créer</button>
+    </form>
+    
+    <h3>Supprimer un bucket</h3>
+    <form method="post">
+        <input type="text" name="bucket_name" placeholder="Nom du bucket" required>
+        <button name="action" value="delete_bucket">Supprimer</button>
+    </form>
+    
+    <h3>Uploader un fichier</h3>
+    <form method="post" enctype="multipart/form-data">
+        <input type="text" name="bucket_name" placeholder="Nom du bucket" required>
+        <input type="file" name="file" required>
+        <button name="action" value="upload_file">Uploader</button>
+    </form>
+    
+    <h3>Cloner un repo GitHub</h3>
+    <form method="post">
+        <input type="text" name="repo_url" placeholder="URL du repo GitHub" required>
+        <button name="action" value="clone_github">Cloner</button>
+    </form>
+</body>
+</html>
